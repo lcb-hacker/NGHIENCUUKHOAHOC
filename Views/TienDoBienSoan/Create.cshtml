@@ -1,0 +1,54 @@
+﻿@model NGHIENCUUKHOAHOC.Models.TienDoBienSoan
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>TienDoGiaoTrinh</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="GiaoTrinhId" class="control-label"></label>
+                <select asp-for="GiaoTrinhId" class="form-control" asp-items="ViewBag.GiaoTrinhId"></select>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="NgayCapNhat" class="control-label"></label>
+                <input asp-for="NgayCapNhat" class="form-control" />
+                <span asp-validation-for="NgayCapNhat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MocTienDo" class="control-label"></label>
+                <input asp-for="MocTienDo" class="form-control" />
+                <span asp-validation-for="MocTienDo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhanTramHoanThanh" class="control-label"></label>
+                <input asp-for="PhanTramHoanThanh" class="form-control" />
+                <span asp-validation-for="PhanTramHoanThanh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GhiChu" class="control-label"></label>
+                <input asp-for="GhiChu" class="form-control" />
+                <span asp-validation-for="GhiChu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,68 @@
+﻿@model NGHIENCUUKHOAHOC.Models.DongGopTacGia
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>DongGopTacGia</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="CanBoId" class="control-label"></label>
+                <select asp-for="CanBoId" class="form-control" asp-items="ViewBag.CanBoId"></select>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="GiaoTrinhId" class="control-label"></label>
+                <select asp-for="GiaoTrinhId" class="form-control" asp-items="ViewBag.GiaoTrinhId">
+                    <option value="">-- Chưa chọn --</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="CongBoId" class="control-label"></label>
+                <select asp-for="CongBoId" class="form-control" asp-items="ViewBag.CongBoId">
+                    <option value="">-- Chưa chọn --</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="SangCheId" class="control-label"></label>
+                <select asp-for="SangCheId" class="form-control" asp-items="ViewBag.SangCheId">
+                    <option value="">-- Chưa chọn --</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="TyLeDongGop" class="control-label"></label>
+                <input asp-for="TyLeDongGop" class="form-control" />
+                <span asp-validation-for="TyLeDongGop" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VaiTro" class="control-label"></label>
+                <input asp-for="VaiTro" class="form-control" />
+                <span asp-validation-for="VaiTro" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

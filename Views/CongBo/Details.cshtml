@@ -1,0 +1,62 @@
+﻿@model NGHIENCUUKHOAHOC.Models.CongBo
+
+@{
+    ViewData["Title"] = "Details";
+}
+<h4>Danh sách tác giả</h4>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Họ và tên</th>
+            <th>Vai trò</th>
+            <th>Tỷ lệ đóng góp (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tg in Model.DanhSachTacGia)
+        {
+            <tr>
+                <td>@tg.CanBo?.HoTen</td>
+                <td>@tg.VaiTro</td>
+                <td>@tg.TyLeDongGop</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Details</h1>
+
+<div>
+    <h4>CongBo</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TenCongBo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TenCongBo)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NamCongBo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NamCongBo)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.LoaiTapChi)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.LoaiTapChi)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ChiSoKhoaHoc)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ChiSoKhoaHoc)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

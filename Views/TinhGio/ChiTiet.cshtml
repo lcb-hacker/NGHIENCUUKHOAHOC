@@ -1,0 +1,25 @@
+﻿@model List<NGHIENCUUKHOAHOC.Services.ChiTietGioNCKH>
+
+<h2>Giờ NCKH của @ViewBag.CanBo.HoTen</h2>
+
+<h4>Tổng giờ: @ViewBag.TongGio</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên công trình</th>
+            <th>Loại</th>
+            <th>Giờ được tính</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenCongTrinh</td>
+                <td>@item.Loai</td>
+                <td>@item.Gio</td>
+            </tr>
+        }
+    </tbody>
+</table>

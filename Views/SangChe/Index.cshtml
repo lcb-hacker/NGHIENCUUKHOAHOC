@@ -1,0 +1,53 @@
+﻿@model IEnumerable<NGHIENCUUKHOAHOC.Models.SangChe>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TenSangChe)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaSo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayCap)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhamViBaoHo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenSangChe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaSo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayCap)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhamViBaoHo)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

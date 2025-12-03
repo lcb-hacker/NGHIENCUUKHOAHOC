@@ -1,0 +1,21 @@
+﻿@model List<NGHIENCUUKHOAHOC.Models.DTO.GioTacGiaVM>
+
+<h3>Giờ NCKH theo từng tác giả</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Họ và tên</th>
+            <th>Giờ được tính</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HoTen</td>
+                <td>@item.GioDuocTinh</td>
+            </tr>
+        }
+    </tbody>
+</table>

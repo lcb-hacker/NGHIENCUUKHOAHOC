@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Báo cáo thống kê";
+}
+
+<h2>Báo cáo thống kê</h2>
+
+<hr />
+
+<div class="row">
+
+    <!-- Biểu đồ số công bố theo năm -->
+    <div class="col-md-6">
+        <h4>Số công bố theo năm</h4>
+        <canvas id="chartPublications"></canvas>
+    </div>
+
+    <!-- Biểu đồ giờ NCKH theo giảng viên -->
+    <div class="col-md-6">
+        <h4>Giờ NCKH theo giảng viên</h4>
+        <canvas id="chartHours"></canvas>
+    </div>
+
+</div>
+
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // ================================
+    // Biểu đồ công bố theo năm
+    // ================================
+    fetch('/Report/PublicationsPerYear')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(x => x.nam);
+            const counts = data.map(x => x.soLuong);
+
+            new Chart(document.getElementById('chartPublications'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Số công bố',
+                        data: counts,
+                        borderWidth: 1
+                    }]
+                }
+            });
+        });
+
+    // ================================
+    // Biểu đồ Giờ NCKH theo giảng viên
+    // ================================
+    fetch('/Report/HoursPerStaff')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(x => x.tenGiangVien);
+            const hours = data.map(x => x.gioNCKH);
+
+            new Chart(document.getElementById('chartHours'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Giờ NCKH',
+                        data: hours,
+                        borderWidth: 1
+                    }]
+                }
+            });
+        });
+</script>

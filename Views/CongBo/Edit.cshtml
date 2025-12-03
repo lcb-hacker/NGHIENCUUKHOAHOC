@@ -1,0 +1,49 @@
+﻿@model NGHIENCUUKHOAHOC.Models.CongBo
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>CongBo</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="TenCongBo" class="control-label"></label>
+                <input asp-for="TenCongBo" class="form-control" />
+                <span asp-validation-for="TenCongBo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NamCongBo" class="control-label"></label>
+                <input asp-for="NamCongBo" class="form-control" />
+                <span asp-validation-for="NamCongBo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LoaiTapChi" class="control-label"></label>
+                <input asp-for="LoaiTapChi" class="form-control" />
+                <span asp-validation-for="LoaiTapChi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ChiSoKhoaHoc" class="control-label"></label>
+                <input asp-for="ChiSoKhoaHoc" class="form-control" />
+                <span asp-validation-for="ChiSoKhoaHoc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

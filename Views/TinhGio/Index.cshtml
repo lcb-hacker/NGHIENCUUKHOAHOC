@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Tính giờ NCKH";
+}
+
+<h2>Chọn giảng viên</h2>
+
+<form method="get" asp-action="ChiTiet">
+    <select name="id" class="form-control" style="width:300px;">
+        @foreach (var cb in ViewBag.CanBo)
+        {
+            <option value="@cb.Id">@cb.HoTen</option>
+        }
+    </select>
+
+    <br />
+    <button class="btn btn-primary">Xem giờ NCKH</button>
+</form>

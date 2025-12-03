@@ -1,0 +1,125 @@
+﻿@model NGHIENCUUKHOAHOC.Models.DashboardVM
+
+@{
+    ViewData["Title"] = "Dashboard tổng quan";
+}
+
+<h2 class="mt-3">Dashboard tổng quan</h2>
+<hr />
+
+<div class="row">
+
+    <!-- Tổng cán bộ -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body">
+                <h3>@Model.TongCanBo</h3>
+                <p>Tổng số cán bộ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tổng giáo trình -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body">
+                <h3>@Model.TongGiaoTrinh</h3>
+                <p>Tổng số giáo trình</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tổng công bố -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body">
+                <h3>@Model.TongCongBo</h3>
+                <p>Tổng số công bố khoa học</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tổng sáng chế -->
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body">
+                <h3>@Model.TongSangChe</h3>
+                <p>Tổng số sáng chế</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row mt-4">
+
+    <!-- Tổng giờ NCKH -->
+    <div class="col-md-12">
+        <div class="card text-white bg-dark shadow">
+            <div class="card-body">
+                <h3>@Model.TongGioNCKH giờ</h3>
+                <p>Tổng giờ nghiên cứu khoa học</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<h3 class="mt-4">Biểu đồ thống kê</h3>
+
+<div class="row mt-3">
+    <div class="col-md-6">
+        <h5>Công bố khoa học theo năm</h5>
+        <canvas id="chartPublications"></canvas>
+    </div>
+
+    <div class="col-md-6">
+        <h5>Giờ NCKH theo giảng viên</h5>
+        <canvas id="chartHours"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // =============== Biểu đồ Công bố theo năm ===============
+    fetch('/Report/PublicationsPerYear')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(x => x.nam);
+            const values = data.map(x => x.soLuong);
+
+            new Chart(document.getElementById('chartPublications'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Số công bố',
+                        data: values
+                    }]
+                }
+            });
+        });
+
+    // =============== Biểu đồ Giờ NCKH theo giảng viên ===============
+    fetch('/Report/HoursPerStaff')
+        .then(res => res.json())
+        .then(data => {
+            const labels = data.map(x => x.tenGiangVien);
+            const values = data.map(x => x.gioNCKH);
+
+            new Chart(document.getElementById('chartHours'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Giờ NCKH',
+                        data: values
+                    }]
+                }
+            });
+        });
+</script>
